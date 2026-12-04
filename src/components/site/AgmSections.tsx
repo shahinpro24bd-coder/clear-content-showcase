@@ -80,7 +80,6 @@ export function AgmHighlights() {
             </div>
           </div>
         </div>
-        <div className="agm-swipe-hint"><i className="fa fa-hand-point-right"></i>Swipe to see more photos</div>
         <div className="agm-mosaic">
           {big && (
             <figure className="agm-tile agm-tile-big"><img src={big.img} alt={big.alt} loading="lazy" /><figcaption><i className="fa fa-award me-2"></i>{big.alt}</figcaption></figure>
