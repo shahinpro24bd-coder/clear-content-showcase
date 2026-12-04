@@ -2,7 +2,7 @@ import { T } from "@/lib/editable";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { company, services } from "@/lib/site";
-import logo from "@/assets/dus_logo.png.asset.json";
+import logo from "@/assets/dus_logo_clear.png.asset.json";
 
 
 export function Topbar() {
