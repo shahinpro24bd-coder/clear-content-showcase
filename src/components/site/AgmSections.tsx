@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/site/Layout";
 import award1 from "@/assets/agm-award-1.jpg.asset.json";
 import award2 from "@/assets/agm-award-2.jpg.asset.json";
@@ -47,8 +48,50 @@ const gallery = [
   { img: speech.url, alt: "Speaker addressing the AGM from the podium" },
 ];
 
+function AgmSlider() {
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const n = gallery.length;
+  const go = (d: number) => setI((x) => (x + d + n) % n);
+  useEffect(() => {
+    if (paused) return;
+    const t = setInterval(() => setI((x) => (x + 1) % n), 5000);
+    return () => clearInterval(t);
+  }, [paused, n]);
+  const [sx, setSx] = useState<number | null>(null);
+  return (
+    <div className="agm-slider" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="agm-slider-head">
+        <div><span className="agm-kicker">Moments Of Honour</span><h3>Gunijon Sommanona Gallery</h3></div>
+        <div className="agm-count"><strong>{String(i + 1).padStart(2, "0")}</strong>/{String(n).padStart(2, "0")}</div>
+      </div>
+      <div className="agm-stage"
+        onTouchStart={(e) => setSx(e.touches[0]!.clientX)}
+        onTouchEnd={(e) => { if (sx === null) return; const dx = e.changedTouches[0]!.clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); setSx(null); }}>
+        <div className="agm-track" style={{ transform: `translateX(-${i * 100}%)` }}>
+          {gallery.map((g, k) => (
+            <figure key={g.img} className={`agm-slide ${k === i ? "is-active" : ""}`}>
+              <img src={g.img} alt={g.alt} loading="lazy" />
+              <figcaption><i className="fa fa-award me-2"></i>{g.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <button type="button" className="agm-arrow agm-prev" aria-label="Previous photo" onClick={() => go(-1)}><i className="fa fa-arrow-left"></i></button>
+        <button type="button" className="agm-arrow agm-next" aria-label="Next photo" onClick={() => go(1)}><i className="fa fa-arrow-right"></i></button>
+        <span className="agm-progress" key={`${i}-${paused}`} style={{ animationPlayState: paused ? "paused" : "running" }} />
+      </div>
+      <div className="agm-thumbs">
+        {gallery.map((g, k) => (
+          <button key={g.img} type="button" aria-label={`Show photo ${k + 1}`} className={`agm-thumb ${k === i ? "is-active" : ""}`} onClick={() => setI(k)}>
+            <img src={g.img} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function AgmHighlights() {
-  const [big, ...rest] = gallery;
   return (
     <div className="agm-band py-5">
       <span className="agm-glow" aria-hidden="true" />
@@ -80,14 +123,7 @@ export function AgmHighlights() {
             </div>
           </div>
         </div>
-        <div className="agm-mosaic">
-          {big && (
-            <figure className="agm-tile agm-tile-big"><img src={big.img} alt={big.alt} loading="lazy" /><figcaption><i className="fa fa-award me-2"></i>{big.alt}</figcaption></figure>
-          )}
-          {rest.map((g) => (
-            <figure key={g.img} className="agm-tile"><img src={g.img} alt={g.alt} loading="lazy" /><figcaption><i className="fa fa-award me-2"></i>{g.alt}</figcaption></figure>
-          ))}
-        </div>
+        <AgmSlider />
       </div>
     </div>
   );
