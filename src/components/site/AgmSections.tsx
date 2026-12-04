@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/site/Layout";
-import award1 from "@/assets/agm-award-1.jpg.asset.json";
-import award2 from "@/assets/agm-award-2.jpg.asset.json";
-import award3 from "@/assets/agm-award-3.jpg.asset.json";
-import award4 from "@/assets/agm-award-4.jpg.asset.json";
-import award5 from "@/assets/agm-award-5.jpg.asset.json";
-import stage from "@/assets/agm-stage.jpg.asset.json";
-import speech from "@/assets/agm-speech.jpg.asset.json";
-import book from "@/assets/alor-pothe-book.jpg.asset.json";
+const award1 = { url: "/media/agm-award-1.jpg" };
+const award2 = { url: "/media/agm-award-2.jpg" };
+const award3 = { url: "/media/agm-award-3.jpg" };
+const award4 = { url: "/media/agm-award-4.jpg" };
+const award5 = { url: "/media/agm-award-5.jpg" };
+const stage = { url: "/media/agm-stage.jpg" };
+const speech = { url: "/media/agm-speech.jpg" };
+const book = { url: "/media/alor-pothe-book.jpg" };
 
 // Figures from the DUS AGM-2020 presentation.
 const stats = [
@@ -164,13 +164,13 @@ export function AgmUpdates() {
   );
 }
 
-import pNurunnabi from "@/assets/people-nurunnabi.jpg.asset.json";
-import pShakhawat from "@/assets/people-shakhawat.jpg.asset.json";
-import pAbuTaher from "@/assets/people-abu-taher.jpg.asset.json";
-import pTalita from "@/assets/people-talita.jpg.asset.json";
-import pTalitaFamily from "@/assets/people-talita-family.jpg.asset.json";
-import pZahidFamily from "@/assets/people-zahid-family.jpg.asset.json";
-import pBodiul from "@/assets/people-bodiul.jpg.asset.json";
+const pNurunnabi = { url: "/media/people-nurunnabi.jpg" };
+const pShakhawat = { url: "/media/people-shakhawat.jpg" };
+const pAbuTaher = { url: "/media/people-abu-taher.jpg" };
+const pTalita = { url: "/media/people-talita.jpg" };
+const pTalitaFamily = { url: "/media/people-talita-family.jpg" };
+const pZahidFamily = { url: "/media/people-zahid-family.jpg" };
+const pBodiul = { url: "/media/people-bodiul.jpg" };
 
 export function AgmPeople() {
   const awardees = [

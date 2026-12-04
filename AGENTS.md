@@ -36,3 +36,4 @@ use the editor.
 - Brand palette is set via --primary/--dark in public/vendor/template.css plus hard-coded rgba(26,111,209,…) in src/styles.css; change both together.
 - New AGM-2020 content lives in src/components/site/AgmSections.tsx; its styles are the agm-* rules at the end of src/styles.css, using only the site palette (--dark navy, --primary blue).
 - Site photos must contain no text (AI-generated text renders garbled).
+- Site images live as real files in public/media and are referenced as /media/<file>; the site is also hosted on Vercel, where Lovable asset (/__l5e) URLs don't load.
