@@ -764,3 +764,20 @@
   .agm-thumbs { grid-template-columns: repeat(6, 1fr); gap: 6px; }
 }
 
+
+/* Mobile header fit */
+@media (max-width: 575.98px) {
+  .qn-brand { flex-shrink: 1; min-width: 0; gap: .5rem; }
+  .qn-brand img { height: 40px !important; max-width: 46vw; object-fit: contain; }
+  .qn-brand-text strong { font-size: 1.7rem; }
+  .qn-brand-text small { font-size: .5rem; letter-spacing: 2px; white-space: nowrap; }
+}
+@media (max-width: 380px) { .qn-brand-text { display: none; } }
+@media (max-width: 575.98px) {
+  .abx-mv-word { font-size: 4rem; right: .5rem; bottom: -.6rem; }
+  .abx-mv-card { overflow: hidden; padding-bottom: 3.5rem !important; }
+  .agm-stat { padding: 4px 0 4px 8px; }
+  .agm-stat strong { font-size: 1.15rem; }
+  .agm-stat span { font-size: .7rem; line-height: 1.2; display: block; }
+  .faq-q, .why-card h5 { overflow-wrap: anywhere; }
+}
