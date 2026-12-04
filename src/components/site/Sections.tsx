@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { company, faqs, processSteps, services, whyUs } from "@/lib/site";
 import { SectionTitle } from "./Layout";
-import about1 from "@/assets/about-1.webp";
-import about2 from "@/assets/about-2.webp";
+import about1 from "@/assets/about-1.jpg";
+import about2 from "@/assets/about-2.jpg";
 import { T, Img } from "@/lib/editable";
 
 export function ServicesGrid() {

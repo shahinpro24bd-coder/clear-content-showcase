@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import amcImg from "@/assets/service-amc.webp";
+import amcImg from "@/assets/service-amc.jpg";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
 import { CtaBanner } from "@/components/site/Sections";
 

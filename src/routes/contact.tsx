@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero1 from "@/assets/hero-1.webp";
+import hero1 from "@/assets/hero-1.jpg";
 import { company } from "@/lib/site";
 import { PageHeader } from "@/components/site/Layout";
 import { ContactLine, QuoteForm } from "@/components/site/Sections";

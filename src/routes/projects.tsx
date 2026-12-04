@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import hero3 from "@/assets/hero-3.webp";
+import hero3 from "@/assets/hero-3.jpg";
 import { services } from "@/lib/site";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
 import { CtaBanner } from "@/components/site/Sections";

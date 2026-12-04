@@ -1,9 +1,9 @@
-import hvac from "@/assets/service-hvac.webp";
-import electrical from "@/assets/service-electrical.webp";
-import plumbing from "@/assets/service-plumbing.webp";
-import maintenance from "@/assets/service-maintenance.webp";
-import amc from "@/assets/service-amc.webp";
-import vrf from "@/assets/service-vrf.webp";
+import hvac from "@/assets/service-hvac.jpg";
+import electrical from "@/assets/service-electrical.jpg";
+import plumbing from "@/assets/service-plumbing.jpg";
+import maintenance from "@/assets/service-maintenance.jpg";
+import amc from "@/assets/service-amc.jpg";
+import vrf from "@/assets/service-vrf.jpg";
 
 export const company = {
   name: "Dristy Unnayan Sangstha (DUS) Dhaka",

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero2 from "@/assets/hero-2.webp";
+import hero2 from "@/assets/hero-2.jpg";
 import { services } from "@/lib/site";
 import { PageHeader, SectionTitle } from "@/components/site/Layout";
 import { CtaBanner, Process, ServicesGrid } from "@/components/site/Sections";

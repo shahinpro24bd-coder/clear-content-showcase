@@ -34,3 +34,5 @@ use the editor.
 - Content lives in src/lib/site.ts and src/lib/service-details.ts; the template's admin editor/CMS was removed, so getSiteContent returns {} (the old CMS pointed at another company's backend).
 - Contact form inserts into Lovable Cloud table public.quote_requests (anon insert only, no public read).
 - Brand palette is set via --primary/--dark in public/vendor/template.css plus hard-coded rgba(26,111,209,…) in src/styles.css; change both together.
+- New AGM-2020 content lives in src/components/site/AgmSections.tsx, built only from existing template classes so the design stays consistent.
+- Site photos must contain no text (AI-generated text renders garbled).

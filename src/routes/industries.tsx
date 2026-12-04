@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import buildings from "@/assets/buildings.webp";
-import imgRes from "@/assets/about-1.webp";
-import imgCom from "@/assets/hero-2.webp";
-import imgFit from "@/assets/about-2.webp";
-import imgFm from "@/assets/service-maintenance.webp";
-import imgMc from "@/assets/hero-3.webp";
+import buildings from "@/assets/buildings.jpg";
+import imgRes from "@/assets/about-1.jpg";
+import imgCom from "@/assets/hero-2.jpg";
+import imgFit from "@/assets/about-2.jpg";
+import imgFm from "@/assets/service-maintenance.jpg";
+import imgMc from "@/assets/hero-3.jpg";
 import { PageHeader } from "@/components/site/Layout";
 import { CtaBanner } from "@/components/site/Sections";
 

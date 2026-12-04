@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero1 from "@/assets/hero-1.webp";
-import about1 from "@/assets/about-1.webp";
-import about2 from "@/assets/about-2.webp";
-import buildings from "@/assets/buildings.webp";
-import hvacImg from "@/assets/service-hvac.webp";
-import elecImg from "@/assets/service-electrical.webp";
-import plumbImg from "@/assets/service-plumbing.webp";
+import hero1 from "@/assets/hero-1.jpg";
+import about1 from "@/assets/about-1.jpg";
+import about2 from "@/assets/about-2.jpg";
+import buildings from "@/assets/buildings.jpg";
+import hvacImg from "@/assets/service-hvac.jpg";
+import elecImg from "@/assets/service-electrical.jpg";
+import plumbImg from "@/assets/service-plumbing.jpg";
 import { PageHeader } from "@/components/site/Layout";
 import { services } from "@/lib/site";
 
