@@ -9,25 +9,6 @@ import speech from "@/assets/agm-speech.jpg.asset.json";
 import book from "@/assets/alor-pothe-book.jpg.asset.json";
 
 // Figures from the DUS AGM-2020 presentation.
-const screenings = [
-  { yr: "2014", place: "BCS", days: 1, ex: 10, dx: 0, sus: 0 },
-  { yr: "2015", place: "SSM", days: 9, ex: 885, dx: 22, sus: 30, prize: "2nd Prize" },
-  { yr: "2015", place: "DN", days: 3, ex: 165, dx: 3, sus: 7 },
-  { yr: "2015", place: "BAR", days: 1, ex: 305, dx: 6, sus: 20 },
-  { yr: "2015", place: "JPBF", days: 6, ex: 180, dx: 4, sus: 10 },
-  { yr: "2016", place: "SSM", days: 4, ex: 350, dx: 7, sus: 17 },
-  { yr: "2016", place: "DN", days: 1, ex: 65, dx: 7, sus: 5 },
-  { yr: "2017", place: "SSM", days: 4, ex: 285, dx: 5, sus: 26, prize: "1st Prize" },
-  { yr: "2017", place: "DN", days: 1, ex: 50, dx: 5, sus: 5 },
-  { yr: "2018", place: "IMP", days: 1, ex: 159, dx: 4, sus: 17 },
-  { yr: "2018", place: "SSM", days: 5, ex: 305, dx: 5, sus: 13 },
-  { yr: "2018", place: "UM", days: 3, ex: 315, dx: 7, sus: 20 },
-  { yr: "2018", place: "DN", days: 2, ex: 50, dx: 1, sus: 5 },
-  { yr: "2019", place: "CA Bhaban", days: 1, ex: 65, dx: 1, sus: 3 },
-  { yr: "2019", place: "DNMC", days: 2, ex: 80, dx: 2, sus: 6 },
-  { yr: "2019", place: "ICMAB", days: 1, ex: 45, dx: 0, sus: 3 },
-];
-
 const stats = [
   { num: "46", label: "Screening Days", icon: "fa-calendar-check" },
   { num: "3,316", label: "People Examined", icon: "fa-users" },
@@ -51,19 +32,6 @@ export function GlaucomaImpact() {
             </div>
           ))}
         </div>
-        <div className="table-responsive">
-          <table className="table table-bordered table-striped text-center mb-0">
-            <thead className="table-primary">
-              <tr><th>Year</th><th>Place</th><th>Days</th><th>Examined</th><th>Diagnosed</th><th>Suspects</th><th>Award</th></tr>
-            </thead>
-            <tbody>
-              {screenings.map((r, n) => (
-                <tr key={n}><td>{r.yr}</td><td>{r.place}</td><td>{r.days}</td><td>{r.ex}</td><td>{r.dx}</td><td>{r.sus}</td><td>{r.prize ?? "—"}</td></tr>
-              ))}
-            </tbody>
-            <tfoot><tr className="fw-bold"><td colSpan={2}>Total</td><td>46</td><td>3,316</td><td>80</td><td>187</td><td></td></tr></tfoot>
-          </table>
-        </div>
         <p className="small text-muted mt-3 mb-0">Our glaucoma screening programme won 2nd prize (2015) and 1st prize (2017).</p>
       </div>
     </div>
@@ -80,30 +48,44 @@ const gallery = [
 ];
 
 export function AgmHighlights() {
+  const [big, ...rest] = gallery;
   return (
-    <div className="band py-5">
-      <div className="container">
-        <SectionTitle k="home.agm" kicker="Annual General Meeting 2020" title="Honouring The People Behind Our Work" />
-        <div className="row g-4 align-items-center mb-5">
+    <div className="agm-band py-5">
+      <span className="agm-glow" aria-hidden="true" />
+      <div className="container position-relative py-4">
+        <div className="row g-5 align-items-center mb-5">
           <div className="col-lg-6">
-            <img src={stage.url} alt="DUS leaders on stage at the annual general meeting" className="img-fluid w-100" loading="lazy" style={{ objectFit: "cover", aspectRatio: "16 / 10" }} />
+            <div className="agm-hero-media">
+              <span className="agm-frame" aria-hidden="true" />
+              <img src={stage.url} alt="DUS leaders on stage at the annual general meeting" loading="lazy" />
+              <div className="agm-year"><strong>2020</strong><span>Annual General Meeting</span></div>
+            </div>
           </div>
           <div className="col-lg-6">
-            <p className="mb-4">At our Annual General Meeting, DUS honoured doctors, members and well-wishers with crests and certificates (Gunijon Sommanona) for their service to free eye care.</p>
-            <div className="d-flex gap-4 align-items-center">
-              <img src={book.url} alt="Cover of the book Alor Pothe 7 Bochor" loading="lazy" style={{ width: 140, height: "auto" }} />
+            <h4 className="agm-kicker">Gunijon Sommanona</h4>
+            <h2 className="agm-title">Honouring The People Behind Our Work</h2>
+            <p className="agm-lead">At our Annual General Meeting, DUS honoured doctors, members and well-wishers with crests and certificates for their service to free eye care.</p>
+            <div className="row g-3 mb-4">
+              {[{ n: "2011", t: "Registered" }, { n: "3,316", t: "Eyes screened" }, { n: "3rd", t: "Scholarship year" }].map((x) => (
+                <div key={x.t} className="col-4"><div className="agm-stat"><strong>{x.n}</strong><span>{x.t}</span></div></div>
+              ))}
+            </div>
+            <div className="agm-book">
+              <img src={book.url} alt="Cover of the book Alor Pothe 7 Bochor" loading="lazy" />
               <div>
-                <h4 className="mb-2">“Alor Pothe 7 Bochor”</h4>
-                <p className="mb-0">Our souvenir book marking seven years of Dristy Unnayan Sangstha (DUS), Dhaka — Reg. Dhaka-08926, 28-07-2011.</p>
+                <small>Souvenir Book</small>
+                <h5>“Alor Pothe 7 Bochor”</h5>
+                <p className="mb-0">Seven years of Dristy Unnayan Sangstha (DUS), Dhaka — Reg. Dhaka-08926, 28-07-2011.</p>
               </div>
             </div>
           </div>
         </div>
-        <div className="row g-3">
-          {gallery.map((g) => (
-            <div key={g.img} className="col-6 col-md-4">
-              <img src={g.img} alt={g.alt} className="img-fluid w-100" loading="lazy" style={{ objectFit: "cover", aspectRatio: "3 / 2" }} />
-            </div>
+        <div className="agm-mosaic">
+          {big && (
+            <figure className="agm-tile agm-tile-big"><img src={big.img} alt={big.alt} loading="lazy" /><figcaption><i className="fa fa-award me-2"></i>{big.alt}</figcaption></figure>
+          )}
+          {rest.map((g) => (
+            <figure key={g.img} className="agm-tile"><img src={g.img} alt={g.alt} loading="lazy" /><figcaption><i className="fa fa-award me-2"></i>{g.alt}</figcaption></figure>
           ))}
         </div>
       </div>

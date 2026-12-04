@@ -683,3 +683,37 @@
 .adm-page.is-ready:hover { transform: translateY(-3px); border-top-color: var(--primary); }
 .adm-page-icon { width: 46px; height: 46px; display: grid; place-items: center; background: rgba(26,111,209,.12); color: var(--primary); font-size: 1.2rem; }
 .adm-page.is-soon { opacity: .6; }
+
+/* AGM 2020 section — uses the site's own navy (--dark) and blue (--primary) */
+.agm-band { position: relative; overflow: hidden; background: var(--dark); color: rgba(255,255,255,.8); }
+.agm-glow { position: absolute; width: 560px; height: 560px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(26,111,209,.45), transparent 70%); pointer-events: none; }
+.agm-hero-media { position: relative; padding: 0 24px 24px 0; }
+.agm-hero-media img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.agm-frame { position: absolute; inset: 24px 0 0 24px; border: 2px solid var(--primary); }
+.agm-year { position: absolute; z-index: 2; left: -12px; bottom: 0; background: var(--primary); color: #fff; padding: 14px 22px; display: flex; flex-direction: column; box-shadow: 0 16px 30px -12px rgba(0,0,0,.5); }
+.agm-year strong { font-size: 2.4rem; line-height: 1; }
+.agm-year span { font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; }
+.agm-kicker { color: var(--primary); letter-spacing: 4px; text-transform: uppercase; font-size: 1rem; }
+.agm-title { color: #fff; font-size: 2.6rem; margin-bottom: 1rem; }
+.agm-lead { margin-bottom: 1.5rem; }
+.agm-stat { border-left: 3px solid var(--primary); padding: 6px 0 6px 14px; }
+.agm-stat strong { display: block; color: #fff; font-size: 1.8rem; line-height: 1.1; }
+.agm-stat span { font-size: .85rem; }
+.agm-book { display: flex; gap: 18px; align-items: center; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); padding: 16px; }
+.agm-book img { width: 92px; flex-shrink: 0; transform: rotate(-4deg); box-shadow: 0 12px 24px -8px rgba(0,0,0,.6); }
+.agm-book small { color: var(--primary); letter-spacing: 2px; text-transform: uppercase; }
+.agm-book h5 { color: #fff; margin: 4px 0 6px; }
+.agm-mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 14px; }
+.agm-tile { position: relative; margin: 0; overflow: hidden; }
+.agm-tile-big { grid-column: span 2; grid-row: span 2; }
+.agm-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.agm-tile figcaption { position: absolute; inset: auto 0 0 0; padding: 28px 14px 12px; color: #fff; font-size: .85rem; background: linear-gradient(transparent, rgba(11,37,88,.92)); transform: translateY(100%); transition: transform .4s ease; }
+.agm-tile:hover img { transform: scale(1.07); }
+.agm-tile:hover figcaption, .agm-tile:focus-within figcaption { transform: none; }
+.agm-tile::after { content: ""; position: absolute; inset: 0; border: 2px solid transparent; transition: border-color .4s; pointer-events: none; }
+.agm-tile:hover::after { border-color: var(--primary); }
+@media (max-width: 767px) {
+  .agm-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+  .agm-title { font-size: 2rem; }
+  .agm-tile figcaption { transform: none; }
+}
