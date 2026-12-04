@@ -163,3 +163,67 @@ export function AgmUpdates() {
     </div>
   );
 }
+
+import pNurunnabi from "@/assets/people-nurunnabi.jpg.asset.json";
+import pShakhawat from "@/assets/people-shakhawat.jpg.asset.json";
+import pAbuTaher from "@/assets/people-abu-taher.jpg.asset.json";
+import pTalita from "@/assets/people-talita.jpg.asset.json";
+import pTalitaFamily from "@/assets/people-talita-family.jpg.asset.json";
+import pZahidFamily from "@/assets/people-zahid-family.jpg.asset.json";
+import pBodiul from "@/assets/people-bodiul.jpg.asset.json";
+
+export function AgmPeople() {
+  const awardees = [
+    { img: pNurunnabi.url, name: "Nurun Nabi Chowdhury", role: "General Council Member, DUS Dhaka", from: "Kanchanpur, Mithamoin, Kishoreganj", why: "For skilful and successful patient management at DUS eye camps." },
+    { img: pShakhawat.url, name: "Shakhawat Hossain Piplu", role: "Executive Council Member, DUS Dhaka", from: "Austagram Sadar, Kishoreganj", why: "For bringing eye-camp patients to Dhaka for surgery and back, and all related work." },
+    { img: pAbuTaher.url, name: "Abu Taher Santu", role: "Finance Secretary, DUS Dhaka", from: "DUS Dhaka", why: "For special contribution to the DUS glaucoma screening programme." },
+  ];
+  return (
+    <div className="container py-5">
+      <SectionTitle k="home.people" kicker="Drishti Sommanona 2018" title="People We Are Proud Of" />
+      <div className="row g-4 mb-5">
+        {awardees.map((a) => (
+          <div key={a.name} className="col-md-6 col-lg-4">
+            <div className="agm-person h-100">
+              <div className="agm-person-photo"><img src={a.img} alt={`Portrait of ${a.name}`} loading="lazy" /></div>
+              <div className="agm-person-body">
+                <small><i className="fa fa-award me-1"></i>Drishti Sommanona 2018</small>
+                <h4>{a.name}</h4>
+                <p className="agm-person-role">{a.role}</p>
+                <p className="mb-2">{a.why}</p>
+                <p className="agm-person-from mb-0"><i className="fa fa-map-marker-alt me-1"></i>{a.from}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="row g-4">
+        <div className="col-lg-6">
+          <div className="agm-story h-100">
+            <div className="agm-story-head">
+              <img src={pTalita.url} alt="Talita Yahin Chowdhury in graduation gown" loading="lazy" />
+              <div><small>Pride Of Kishoreganj</small><h4>Talita Yahin Chowdhury</h4></div>
+            </div>
+            <p>Completed her MSc in Biochemistry & Molecular Biology at the University of Dhaka and joined the same department as a lecturer in 2018. Congratulations from the whole DUS family.</p>
+            <p className="mb-3">Her father, Prof. Dr. Sohel Reza Chowdhury, is Vice-President of DUS; her mother is Prof. Dr. Tuhin Haque. Both work at the National Heart Foundation, Mirpur.</p>
+            <img className="agm-story-img" src={pTalitaFamily.url} alt="Talita with her parents" loading="lazy" />
+          </div>
+        </div>
+        <div className="col-lg-6">
+          <div className="agm-story h-100">
+            <div className="agm-story-head">
+              <span className="agm-story-icon"><i className="fa fa-graduation-cap"></i></span>
+              <div><small>Drishti Medical Scholarship</small><h4>Md. Zahid Hasan</h4></div>
+            </div>
+            <p className="mb-3">A son of a poor farming family, Zahid is studying medicine with support from the Drishti Medical Scholarship — now in its 3rd year, with payments made up to June 2021.</p>
+            <img className="agm-story-img mb-3" src={pZahidFamily.url} alt="Zahid Hasan with his family" loading="lazy" />
+            <div className="agm-story-head mb-0">
+              <img src={pBodiul.url} alt="Portrait of Bodiul Islam" loading="lazy" />
+              <div><small>12 July 2019</small><h4>Bodiul Islam</h4><p className="mb-0">Remembered with Nurun Nabi Chowdhury and SM Ataur Rahman.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

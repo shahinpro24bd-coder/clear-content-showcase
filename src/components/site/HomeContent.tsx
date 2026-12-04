@@ -13,7 +13,7 @@ import amcImg from "@/assets/service-amc.jpg";
 import maintImg from "@/assets/service-maintenance.jpg";
 
 import { T, Img, useEditable } from "@/lib/editable";
-import { AgmHighlights, AgmUpdates, GlaucomaImpact } from "@/components/site/AgmSections";
+import { AgmHighlights, AgmPeople, AgmUpdates, GlaucomaImpact } from "@/components/site/AgmSections";
 
 const slides = [
   { img: hero1, title: "Free Eye Treatment For Poor & Needy People", text: "Free eye camps, glaucoma screening and a free Friday OPD — because no one should lose their sight for lack of money." },
@@ -196,6 +196,7 @@ export function HomeContent() {
 
       <GlaucomaImpact />
       <AgmHighlights />
+      <AgmPeople />
       <AgmUpdates />
       <Process />
       <CtaBanner k="home.cta" title="Free Cataract Surgery With Lens" text="Supported by Dutch-Bangla Bank PLC. Bring your NID copy, one passport-size photo and two mobile numbers to apply." button="Apply For Free Surgery" />
