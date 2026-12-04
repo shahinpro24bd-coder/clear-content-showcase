@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site is a DUS (Dristy Unnayan Sangstha) eye-care NGO site re-skinned from an imported template: change only text and images, never layout, CSS classes or styles (user requires the design to stay 100% identical).
+- Content lives in src/lib/site.ts and src/lib/service-details.ts; the template's admin editor/CMS was removed, so getSiteContent returns {} (the old CMS pointed at another company's backend).
+- Contact form inserts into Lovable Cloud table public.quote_requests (anon insert only, no public read).
+- Brand palette is set via --primary/--dark in public/vendor/template.css plus hard-coded rgba(26,111,209,…) in src/styles.css; change both together.
