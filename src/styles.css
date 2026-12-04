@@ -715,21 +715,5 @@
 @media (max-width: 767px) {
   .agm-mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
   .agm-title { font-size: 2rem; }
-  .agm-tile figcaption { display: none; }
-  .agm-tile-big { grid-column: span 2; grid-row: span 1; }
-  .agm-mosaic { grid-auto-rows: 140px; gap: 10px; }
-  .agm-tile-big { grid-row: span 2; }
-  .agm-hero-media { padding: 0 14px 14px 0; }
-  .agm-frame { inset: 14px 0 0 14px; }
-  .agm-year { left: 0; padding: 10px 16px; }
-  .agm-year strong { font-size: 1.8rem; }
-  .agm-year span { font-size: .65rem; letter-spacing: 1px; }
-  .agm-kicker { font-size: .85rem; letter-spacing: 3px; }
-  .agm-title { font-size: 1.6rem; }
-  .agm-stat { padding: 4px 0 4px 10px; }
-  .agm-stat strong { font-size: 1.3rem; }
-  .agm-stat span { font-size: .72rem; line-height: 1.2; display: block; }
-  .agm-book { gap: 14px; padding: 12px; align-items: flex-start; }
-  .agm-book img { width: 70px; }
-  .agm-glow { width: 320px; height: 320px; right: -120px; top: -120px; }
+  .agm-tile figcaption { transform: none; }
 }
